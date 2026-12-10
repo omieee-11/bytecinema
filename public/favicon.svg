@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="StreamVault">
+  <rect width="32" height="32" rx="6" fill="#000000"/>
+  <path d="M6.2 27.2V14.6a9.8 9.8 0 0 1 19.6 0v12.6" fill="none" stroke="#FFFFFF" stroke-width="2.7" stroke-linejoin="round"/>
+  <circle cx="16" cy="14.7" r="6.15" fill="#FFFFFF"/>
+  <circle cx="16" cy="14.7" r="2.05" fill="#000000"/>
+  <g fill="#000000">
+    <rect x="15.15" y="8.7" width="1.7" height="3.15" rx="0.4"/>
+    <rect x="15.15" y="17.55" width="1.7" height="3.15" rx="0.4"/>
+    <rect x="9.7" y="13.85" width="3.15" height="1.7" rx="0.4"/>
+    <rect x="19.15" y="13.85" width="3.15" height="1.7" rx="0.4"/>
+  </g>
+  <circle cx="16" cy="23.35" r="1.45" fill="#FFFFFF"/>
+  <path fill="#FFFFFF" d="M14.9 24.15h2.2L16 26.7z"/>
+</svg>

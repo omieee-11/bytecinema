@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="StreamVault is a browser-based cinema for browsing and streaming your own video library."
+    />
+    <meta name="theme-color" content="#090b0e" />
+    <title>StreamVault — Your own little cinema</title>
+    <link rel="icon" href="../public/favicon.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        background: #090b0e;
+        color: #f0f3f6;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        --muted: #9da7b3;
+        --line: #252b33;
+        --green: #3fb950;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        background:
+          radial-gradient(ellipse at 50% 0, rgb(31 111 235 / 12%), transparent 48rem),
+          #090b0e;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      a:focus-visible {
+        outline: 2px solid #58a6ff;
+        outline-offset: 4px;
+      }
+
+      .wrap {
+        width: min(1120px, calc(100% - 48px));
+        margin: 0 auto;
+      }
+
+      .topbar {
+        height: 72px;
+        border-bottom: 1px solid rgb(139 148 158 / 17%);
+      }
+
+      .nav {
+        display: flex;
+        height: 100%;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        font-size: 15px;
+        font-weight: 650;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border: 1px solid #303842;
+        border-radius: 10px;
+        background: linear-gradient(145deg, #1d2732, #11151a);
+        color: #79c0ff;
+      }
+
+      .brand-mark svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .nav-links a:hover {
+        color: #f0f3f6;
+      }
+
+      .nav-links .nav-cta {
+        padding: 9px 14px;
+        border: 1px solid #3d444d;
+        border-radius: 7px;
+        color: #f0f3f6;
+        font-weight: 600;
+      }
+
+      .hero {
+        display: grid;
+        min-height: 580px;
+        grid-template-columns: 1.04fr 0.96fr;
+        align-items: center;
+        gap: 56px;
+        padding-top: 40px;
+        padding-bottom: 72px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #79c0ff;
+        font-size: 12px;
+        font-weight: 650;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--green);
+        content: "";
+        box-shadow: 0 0 12px rgb(63 185 80 / 55%);
+      }
+
+      h1 {
+        max-width: 600px;
+        margin: 22px 0 18px;
+        font-size: clamp(44px, 6vw, 72px);
+        font-weight: 680;
+        letter-spacing: -0.065em;
+        line-height: 1.03;
+      }
+
+      h1 span {
+        color: #8b949e;
+      }
+
+      .hero-copy {
+        max-width: 480px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.75;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 30px;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 0 17px;
+        border: 1px solid #3d444d;
+        border-radius: 7px;
+        background: #161b22;
+        font-size: 13px;
+        font-weight: 650;
+        transition:
+          background 140ms ease,
+          border-color 140ms ease,
+          transform 140ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-1px);
+        border-color: #6e7681;
+        background: #21262d;
+      }
+
+      .button-primary {
+        border-color: #238636;
+        background: #238636;
+        color: white;
+      }
+
+      .button-primary:hover {
+        border-color: #2ea043;
+        background: #2ea043;
+      }
+
+      .button svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .hero-art {
+        position: relative;
+        min-height: 360px;
+      }
+
+      .poster {
+        position: absolute;
+        overflow: hidden;
+        border: 1px solid rgb(240 246 252 / 18%);
+        border-radius: 12px;
+        background: #161b22;
+        box-shadow: 0 22px 70px rgb(0 0 0 / 45%);
+      }
+
+      .poster img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .poster-main {
+        z-index: 2;
+        top: 16px;
+        left: 18%;
+        width: 64%;
+        height: 328px;
+        transform: rotate(2deg);
+      }
+
+      .poster-left {
+        top: 57px;
+        left: 0;
+        width: 40%;
+        height: 257px;
+        transform: rotate(-9deg);
+      }
+
+      .poster-right {
+        top: 75px;
+        right: 0;
+        width: 39%;
+        height: 250px;
+        transform: rotate(10deg);
+      }
+
+      .art-glow {
+        position: absolute;
+        inset: 20% 12%;
+        border-radius: 50%;
+        background: #1f6feb;
+        filter: blur(85px);
+        opacity: 0.2;
+      }
+
+      .section {
+        border-top: 1px solid rgb(139 148 158 / 17%);
+        padding: 82px 0;
+      }
+
+      .section-heading {
+        max-width: 640px;
+        margin: 0 auto 42px;
+        text-align: center;
+      }
+
+      .section-heading h2 {
+        margin: 0;
+        font-size: clamp(30px, 4vw, 42px);
+        letter-spacing: -0.045em;
+      }
+
+      .section-heading p {
+        margin: 14px 0 0;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.7;
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      .feature {
+        min-height: 200px;
+        padding: 24px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: linear-gradient(145deg, rgb(22 27 34 / 85%), rgb(13 17 23 / 88%));
+      }
+
+      .feature-icon {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border: 1px solid #303842;
+        border-radius: 9px;
+        background: #0d1117;
+        color: #79c0ff;
+      }
+
+      .feature-icon svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .feature h3 {
+        margin: 22px 0 8px;
+        font-size: 16px;
+        letter-spacing: -0.02em;
+      }
+
+      .feature p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .note {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-top: 22px;
+        padding: 16px 18px;
+        border: 1px solid rgb(187 128 9 / 35%);
+        border-radius: 8px;
+        background: rgb(187 128 9 / 9%);
+        color: #d8c18e;
+        font-size: 12px;
+        line-height: 1.65;
+      }
+
+      .note svg {
+        flex: 0 0 17px;
+        width: 17px;
+        height: 17px;
+        margin-top: 1px;
+      }
+
+      .note strong {
+        color: #f0d99c;
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+        counter-reset: step;
+      }
+
+      .step {
+        counter-increment: step;
+      }
+
+      .step-number {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border: 1px solid #303842;
+        border-radius: 50%;
+        color: #79c0ff;
+        font-size: 13px;
+        font-weight: 650;
+      }
+
+      .step-number::before {
+        content: counter(step, decimal-leading-zero);
+      }
+
+      .step h3 {
+        margin: 16px 0 8px;
+        font-size: 15px;
+      }
+
+      .step p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .closing {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background:
+          radial-gradient(ellipse at 50% 0, rgb(31 111 235 / 16%), transparent 70%),
+          #0d1117;
+        padding: 48px 24px;
+        text-align: center;
+      }
+
+      .closing h2 {
+        margin: 0;
+        font-size: clamp(28px, 4vw, 40px);
+        letter-spacing: -0.045em;
+      }
+
+      .closing p {
+        margin: 12px auto 0;
+        max-width: 520px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .closing .actions {
+        justify-content: center;
+      }
+
+      footer {
+        margin-top: 72px;
+        border-top: 1px solid rgb(139 148 158 / 17%);
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .footer-inner {
+        display: flex;
+        min-height: 72px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      @media (max-width: 800px) {
+        .hero {
+          min-height: 0;
+          grid-template-columns: 1fr;
+          gap: 20px;
+          padding-top: 76px;
+          padding-bottom: 52px;
+        }
+
+        .hero-art {
+          width: min(100%, 480px);
+          min-height: 330px;
+          margin: 0 auto;
+        }
+
+        .poster-main {
+          height: 294px;
+        }
+
+        .poster-left,
+        .poster-right {
+          height: 228px;
+        }
+
+        .feature-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .feature {
+          min-height: auto;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .wrap {
+          width: min(100% - 36px, 1120px);
+        }
+
+        .topbar {
+          height: 64px;
+        }
+
+        .nav-links {
+          gap: 16px;
+          font-size: 12px;
+        }
+
+        .nav-links a:nth-child(1),
+        .nav-links a:nth-child(2) {
+          display: none;
+        }
+
+        .hero {
+          padding-top: 62px;
+        }
+
+        .hero-copy {
+          font-size: 15px;
+        }
+
+        .hero-art {
+          min-height: 280px;
+        }
+
+        .poster-main {
+          height: 248px;
+        }
+
+        .poster-left,
+        .poster-right {
+          height: 193px;
+        }
+
+        .section {
+          padding: 64px 0;
+        }
+
+        .steps {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+
+        .footer-inner {
+          align-items: flex-start;
+          flex-direction: column;
+          justify-content: center;
+          padding: 18px 0;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <nav class="nav wrap" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="StreamVault home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M5 4.75h14a1.75 1.75 0 0 1 1.75 1.75v11A1.75 1.75 0 0 1 19 19.25H5a1.75 1.75 0 0 1-1.75-1.75v-11A1.75 1.75 0 0 1 5 4.75Z" stroke="currentColor" stroke-width="1.5" />
+              <path d="m10 8.5 5.5 3.5-5.5 3.5v-7Z" fill="currentColor" />
+            </svg>
+          </span>
+          StreamVault
+        </a>
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How it works</a>
+          <a class="nav-cta" href="https://github.com/omieee-11/StreamVault">View on GitHub</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div>
+          <span class="eyebrow">A little cinema, in your browser</span>
+          <h1 id="hero-title">Your movies.<br /><span>Your own screen.</span></h1>
+          <p class="hero-copy">
+            StreamVault turns a video collection into a clean, browsable cinema.
+            Find something to watch, press play, and settle in.
+          </p>
+          <div class="actions">
+            <a class="button button-primary" href="https://github.com/omieee-11/StreamVault">
+              Explore the project
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.25 8h9.5m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a class="button" href="https://github.com/omieee-11/StreamVault#readme">Read the README</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="A preview of films in the StreamVault library">
+          <div class="art-glow" aria-hidden="true"></div>
+          <div class="poster poster-left">
+            <img src="../public/films/sintel.jpg" alt="Sintel film artwork" />
+          </div>
+          <div class="poster poster-right">
+            <img src="../public/films/bunny.jpg" alt="Big Buck Bunny film artwork" />
+          </div>
+          <div class="poster poster-main">
+            <img src="../public/films/drift.jpg" alt="Drift film artwork" />
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <div class="wrap">
+          <div class="section-heading">
+            <h2>A better way to browse your library</h2>
+            <p>
+              Less time looking through folders. More time watching what you came for.
+            </p>
+          </div>
+          <div class="feature-grid">
+            <article class="feature">
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none">
+                  <circle cx="8.75" cy="8.75" r="5.75" stroke="currentColor" stroke-width="1.5" />
+                  <path d="m13 13 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+              </span>
+              <h3>Find your next watch</h3>
+              <p>Browse a visual library, search by title, and filter films by category.</p>
+            </article>
+            <article class="feature">
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none">
+                  <rect x="2.75" y="4" width="14.5" height="12" rx="2" stroke="currentColor" stroke-width="1.5" />
+                  <path d="m8 7.25 5 2.75-5 2.75v-5.5Z" fill="currentColor" />
+                </svg>
+              </span>
+              <h3>Watch in the browser</h3>
+              <p>Open a film in a focused player, with related titles close at hand.</p>
+            </article>
+            <article class="feature">
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none">
+                  <path d="M10 2.75 16 5v4.6c0 3.7-2.55 6.4-6 7.65-3.45-1.25-6-3.95-6-7.65V5l6-2.25Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                  <path d="m7.25 9.75 1.8 1.8 3.7-3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <h3>Make it yours</h3>
+              <p>Use the admin panel to add videos, choose featured titles, and tune the site copy.</p>
+            </article>
+          </div>
+          <aside class="note">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M10 2.75a7.25 7.25 0 1 0 0 14.5 7.25 7.25 0 0 0 0-14.5Z" stroke="currentColor" stroke-width="1.5" />
+              <path d="M10 9v4m0-6.5h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <span>
+              <strong>Know where your data lives:</strong> uploads, settings, and the admin password
+              are currently stored in this browser. They are not shared across devices.
+            </span>
+          </aside>
+        </div>
+      </section>
+
+      <section id="how-it-works" class="section">
+        <div class="wrap">
+          <div class="section-heading">
+            <h2>Start your own screening room</h2>
+            <p>StreamVault is open source. Bring the project up, then make the library yours.</p>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <span class="step-number" aria-hidden="true"></span>
+              <h3>Get the project</h3>
+              <p>Visit the repository for the source, setup details, and the latest changes.</p>
+            </article>
+            <article class="step">
+              <span class="step-number" aria-hidden="true"></span>
+              <h3>Run StreamVault</h3>
+              <p>Follow the README to run the app locally or deploy it with the supported setup.</p>
+            </article>
+            <article class="step">
+              <span class="step-number" aria-hidden="true"></span>
+              <h3>Add your videos</h3>
+              <p>Open Admin, create a password, and start building your personal library.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap">
+        <div class="closing">
+          <h2>Ready when you are.</h2>
+          <p>
+            See how StreamVault works, explore the code, and make a cinema that feels like yours.
+          </p>
+          <div class="actions">
+            <a class="button button-primary" href="https://github.com/omieee-11/StreamVault">
+              Open the GitHub repository
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.25 8h9.5m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner wrap">
+        <span>StreamVault — a small cinema for your collection.</span>
+        <a href="https://github.com/omieee-11/StreamVault">Open source on GitHub</a>
+      </div>
+    </footer>
+  </body>
+</html>
